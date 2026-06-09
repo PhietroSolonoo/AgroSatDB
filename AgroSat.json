@@ -1,0 +1,38 @@
+{
+  "id_monitoramento": "AGRO-SAT-2026-001",
+  "data_processamento": "2026-06-04T10:30:00Z",
+  "propriedade": {
+    "id": 1,
+    "nome": "Fazenda Boa Esperanca",
+    "cultura": "SOJA",
+    "area_hectares": 250.50,
+    "localizacao": {
+      "latitude": -12.123456,
+      "longitude": -55.654321,
+      "municipio": "Lucas do Rio Verde",
+      "estado": "MT"
+    }
+  },
+  "produtor": {
+    "nome": "Joao Silva",
+    "telefone": "(66) 99999-0001"
+  },
+  "leitura_satelital": {
+    "data": "2026-06-03",
+    "ndvi": 0.68,
+    "umidade_solo": 45.00,
+    "precipitacao": 12.00,
+    "temp_max": 35.50,
+    "temp_min": 22.00
+  },
+  "alertas_ativos": [
+    {
+      "tipo": "STRESS_HIDRICO",
+      "nivel": "ATENCAO",
+      "descricao": "Umidade do solo em 45%"
+    }
+  ],
+  "recomendacoes_pendentes": [],
+  "indice_saude": 34,
+  "status_lavoura": "ATENCAO"
+}

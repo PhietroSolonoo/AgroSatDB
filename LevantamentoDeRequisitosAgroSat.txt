@@ -1,0 +1,84 @@
+AGROSAT - LEVANTAMENTO DE REQUISITOS
+FIAP GLOBAL SOLUTION 2026/1
+
+1. PROBLEMA ABORDADO
+
+Os pequenos e médios produtores rurais brasileiros não têm acesso a dados satelitais para tomada de decisão agrícola. Satélites da NASA e ESA coletam diariamente dados como índice de vegetação (NDVI), umidade do solo, precipitação e temperatura, mas essas informações não chegam ao produtor comum de forma prática.
+
+Isso resulta em:
+ Perdas por seca não prevista
+ Danos por geada sem alerta prévio
+ Uso ineficiente de recursos hídricos
+ Aplicação inadequada de defensivos
+ Baixa produtividade por falta de informação
+
+2. OBJETIVOS DA SOLUÇÃO
+
+ Democratizar dados espaciais para produtores de pequeno e médio porte
+ Transformar dados brutos de satélite em alertas viáveis e recomendações práticas
+ Automatizar a geração de alertas com base em leituras satelitais
+ Fornecer um ranking de saúde das propriedades baseado em dados objetivos
+ Calcular indicadores como índice de saúde da lavoura (0 a 100 pontos)
+
+3. REGRAS DE NEGÓCIO
+
+3.1. Cadastros
+ Um usuário pode ser ADMIN, PRODUTOR, AGRÔNOMO ou COOPERATIVA
+ Um produtor pode ter uma ou mais propriedades
+ Uma propriedade pode pertencer a uma cooperativa (opcional)
+ CPF do produtor e CNPJ da cooperativa são únicos no sistema
+
+3.2. Leitura de Dados
+ Leituras satelitais são importadas com data, NDVI, umidade do solo, precipitação e temperatura
+ NDVI deve ser um valor entre -1 e 1
+ Toda nova leitura satelital dispara verificação automática de alertas
+
+3.3. Alertas
+ NDVI abaixo de 0,35 → alerta NDVI_BAIXO
+  * CRÍTICO se NDVI < 0,20
+  * ATENÇÃO se NDVI entre 0,20 e 0,35
+ Precipitação igual a zero → alerta RISCO_SECA (CRÍTICO)
+ Precipitação abaixo de 5 mm → alerta RISCO_SECA (ATENÇÃO)
+ Umidade do solo abaixo de 20% → alerta STRESS_HÍDRICO (CRÍTICO)
+ Umidade do solo abaixo de 35% → alerta STRESS_HÍDRICO (ATENÇÃO)
+ Temperatura mínima abaixo de 5°C → alerta RISCO_GEADA (CRÍTICO)
+ Temperatura mínima abaixo de 10°C → alerta RISCO_GEADA (ATENÇÃO)
+
+3.4. Recomendações
+ Para cada alerta gerado, uma recomendação deve ser criada automaticamente
+ A recomendação contém uma ação prática para o produtor executar
+ O produtor pode marcar a recomendação como lida ou não
+
+3.5. Resolução de Alertas
+ Alertas podem ser resolvidos manualmente por tipo ou para toda a propriedade
+ Ao resolver um alerta, o sistema preenche automaticamente a data de resolução
+
+4. PROCESSOS AUTOMATIZADOS
+
+ Geração de alerta automática após cada leitura satelital
+ Geração de recomendação automática para cada alerta criado
+ Preenchimento automático da data de resolução ao marcar alerta como resolvido
+ Validação automática de CPF no cadastro de produtores
+
+5. INDICADORES CALCULADOS
+
+ Índice de Saúde da Propriedade (0 a 100 pontos):
+  * NDVI contribui com até 50 pontos
+  * Umidade do solo contribui com até 30 pontos
+  * Precipitação contribui com até 20 pontos
+
+- Classificação do NDVI:
+  * EXCELENTE: > 0,70
+  * BOM: > 0,50
+  * ATENÇÃO: > 0,30
+  * CRÍTICO: ≤ 0,30
+
+- Ranking de propriedades: ordenado por média de NDVI (decrescente)
+
+- Percentual de engajamento = (recomendações lidas / recomendações geradas) × 100
+
+
+
+Gustavo Barrios de Araújo | RM563358
+Matheus Almeida Ribeiro | RM562980
+Phietro Solon Oliveira | RM563842
